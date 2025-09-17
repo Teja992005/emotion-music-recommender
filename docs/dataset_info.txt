@@ -1,0 +1,4 @@
+Dataset: FER2013
+Source: https://www.kaggle.com/datasets/msambare/fer2013
+License: Open
+Classes: 7 (Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral)

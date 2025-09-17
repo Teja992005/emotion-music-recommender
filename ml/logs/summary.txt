@@ -1,0 +1,19 @@
+✅ Test Accuracy: 58.49%
+✅ Model saved as ml\emotion_model.keras
+418/418 ━━━━━━━━━━━━━━━━━━━━ 22s 51ms/step  
+Classification Report:
+              precision    recall  f1-score   support
+
+       Angry       0.51      0.51      0.51      3775
+     Disgust       0.57      0.43      0.49       532
+        Fear       0.45      0.27      0.34      3960
+       Happy       0.79      0.81      0.80      5865
+     Neutral       0.50      0.65      0.57      4582
+         Sad       0.49      0.42      0.45      4649
+    Surprise       0.65      0.80      0.72      3385
+
+    accuracy                           0.58     26748
+   macro avg       0.57      0.56      0.55     26748
+weighted avg       0.58      0.58      0.57     26748
+
+✅ Run summary logged in ml/logs\run_summary.csv

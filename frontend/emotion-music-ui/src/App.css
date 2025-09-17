@@ -1,0 +1,165 @@
+/* 🌙 Global Dark Theme */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: #f1f1f1;
+  min-height: 100vh;
+}
+
+.App {
+  text-align: center;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #ffffff;
+  text-shadow: 0px 0px 10px rgba(0, 255, 200, 0.8);
+}
+
+/* 🌟 Layout */
+.main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* 🎥 Left panel (Camera + Upload) */
+.left-panel {
+  flex: 1;
+  background: rgba(30, 30, 47, 0.9);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0, 255, 200, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.left-panel video,
+.left-panel img {
+  border-radius: 10px;
+  margin-bottom: 12px;
+  max-width: 100%;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0px 3px 10px rgba(0, 200, 255, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: gray;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 🎶 Right panel (Results + Spotify) */
+.right-panel {
+  flex: 1;
+  background: rgba(30, 30, 47, 0.9);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(255, 100, 200, 0.2);
+  text-align: left;
+  backdrop-filter: blur(10px);
+}
+
+.emotion-result {
+  font-size: 26px;
+  font-weight: bold;
+  color: #00ffc6;
+  text-shadow: 0px 0px 10px rgba(0, 255, 200, 0.8);
+}
+
+/* 🎵 Track List */
+.tracks-container {
+  margin-top: 15px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.track-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 4px 15px rgba(0, 255, 200, 0.4);
+}
+
+.track-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.5);
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-info strong {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.track-info span {
+  font-size: 14px;
+  color: #cccccc;
+}
+
+.track-info a {
+  font-size: 13px;
+  color: #00ffc6;
+  text-decoration: none;
+  margin-top: 3px;
+}
+
+.track-info a:hover {
+  text-decoration: underline;
+}
+
+/* ❌ Error + ⏳ Loading */
+p.error {
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+p.loading {
+  color: #00ffc6;
+  font-style: italic;
+}

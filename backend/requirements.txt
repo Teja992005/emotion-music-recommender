@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+tensorflow
+opencv-python
+numpy
+pandas
+scikit-learn
+pillow
+matplotlib
+python-dotenv
+requests
+flask
+flask-cors

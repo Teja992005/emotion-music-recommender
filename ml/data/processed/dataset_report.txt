@@ -1,0 +1,27 @@
+TRAIN:
+  Angry: 3396 images
+  Disgust: 371 images
+  Fear: 3483 images
+  Happy: 6133 images
+  Sad: 4106 images
+  Surprise: 2696 images
+  Neutral: 4221 images
+
+VAL:
+  Angry: 599 images
+  Disgust: 65 images
+  Fear: 614 images
+  Happy: 1082 images
+  Sad: 724 images
+  Surprise: 475 images
+  Neutral: 744 images
+
+TEST:
+  Angry: 958 images
+  Disgust: 111 images
+  Fear: 1024 images
+  Happy: 1774 images
+  Sad: 1247 images
+  Surprise: 831 images
+  Neutral: 1233 images
+

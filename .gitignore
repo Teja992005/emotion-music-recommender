@@ -1,0 +1,35 @@
+# Ignore all dataset images
+ml/data/augmented/test/
+ml/data/augmented/train/
+
+ml/data/processed/test/
+ml/data/processed/train/
+ml/data/processed/val/
+
+ml/data/raw/test/
+ml/data/raw/train/
+
+# Python virtual environment
+backend/venv/
+ml/__pycache__/
+**/__pycache__/
+
+# Node dependencies
+frontend/emotion-music-ui/node_modules/
+
+# Logs and temporary files
+*.log
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files
+.env
+.env.*
+
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
