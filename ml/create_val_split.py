@@ -8,7 +8,8 @@ TRAIN_FOLDER = os.path.join(PROCESSED_DATA_PATH, "train")
 VAL_FOLDER = os.path.join(PROCESSED_DATA_PATH, "val")
 
 # Ensure val folder exists
-emotions = ["Angry", "Disgust", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
+emotions = ["Angry", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
+
 for emotion in emotions:
     os.makedirs(os.path.join(VAL_FOLDER, emotion), exist_ok=True)
 

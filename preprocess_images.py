@@ -7,7 +7,8 @@ RAW_DATA_PATH = "ml/data/raw"
 PROCESSED_DATA_PATH = "ml/data/processed"
 
 # Emotions (classes)
-emotions = ["Angry", "Disgust", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
+emotions = ["Angry", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
+
 
 # Create processed directories if they don't exist
 for split in ["train", "test"]:

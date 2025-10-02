@@ -49,7 +49,8 @@ with open(REPORT_FILE, "w") as f:
     f.write("A complete summary of the image dataset used for the EmoTune project.\n\n")
     
     f.write("## Emotion Classes\n")
-    f.write("- Angry\n- Disgust\n- Fear\n- Happy\n- Sad\n- Surprise\n- Neutral\n\n")
+    f.write("- Angry\n- Fear\n- Happy\n- Sad\n- Surprise\n- Neutral\n\n")
+
 
     f.write("## Preprocessing Rules\n")
     f.write("- Grayscale conversion (1 channel)\n")
@@ -65,6 +66,8 @@ with open(REPORT_FILE, "w") as f:
             total = sum(split_counts.values())
             f.write(f"**Total: {total} images**\n\n")
             for emotion, num in sorted(split_counts.items()):
+                if emotion == "Disgust":
+                    continue
                 f.write(f"- `{emotion}`: {num}\n")
         else:
             f.write("No images found for this set.\n")
@@ -79,12 +82,16 @@ with open(REPORT_FILE, "w") as f:
         overall_total = sum(grand_totals.values())
         f.write(f"**Overall Total: {overall_total} images**\n\n")
         for emotion, num in sorted(grand_totals.items()):
+            if emotion == "Disgust":
+                continue
             f.write(f"- `{emotion}`: {num}\n")
+
     f.write("\n")
 
     f.write("## Notes on Quality & Balance\n")
-    f.write("- Based on the grand totals, the dataset has an imbalance. Classes like 'Happy' are well-represented, while 'Disgust' has significantly fewer samples.\n")
+    f.write("- The dataset now excludes the 'Disgust' class due to insufficient samples.\n")
+    f.write("- Other classes are relatively balanced, though some minor differences may exist.\n")
+
     f.write("- This imbalance could affect model performance and may require techniques like class weighting or more targeted augmentation during training.\n")
 
 print(f"✅ Dataset report with grand totals generated at {REPORT_FILE}")
-

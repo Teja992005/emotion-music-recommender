@@ -12,7 +12,6 @@ function App() {
 
   let stream = null;
 
-  // Start camera
   const startCamera = async () => {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -23,36 +22,33 @@ function App() {
     }
   };
 
-  // Stop camera
   const stopCamera = () => {
     if (videoRef.current && videoRef.current.srcObject) {
-      let tracks = videoRef.current.srcObject.getTracks();
-      tracks.forEach((track) => track.stop());
+      videoRef.current.srcObject.getTracks().forEach((track) => track.stop());
       videoRef.current.srcObject = null;
     }
   };
 
-  // Capture frame and send to backend
   const captureEmotion = async () => {
     setLoading(true);
     setError("");
-    const canvas = canvasRef.current;
+
     const video = videoRef.current;
+    const canvas = canvasRef.current;
 
     if (!video || video.readyState !== 4) {
-      console.error("Video not ready yet");
       setLoading(false);
       return;
     }
 
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
+
     const ctx = canvas.getContext("2d");
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
     canvas.toBlob(async (blob) => {
       if (!blob) {
-        console.error("Failed to create image blob");
         setLoading(false);
         return;
       }
@@ -61,27 +57,21 @@ function App() {
       formData.append("file", blob, "frame.jpg");
 
       try {
-        console.log("➡ Sending frame to backend...");
         const response = await fetch("http://127.0.0.1:5000/predict", {
           method: "POST",
           body: formData,
         });
 
         const data = await response.json();
-        console.log("✅ Backend response (webcam):", data);
 
-        if (response.ok) {
-          setEmotion(data.emotion || "Unknown");
-          setTracks(data.tracks || []);
-        } else {
-          setError(data.error || "Error processing image.");
-          setEmotion("-");
-          setTracks([]);
-        }
+        setEmotion(data.emotion || "unknown");
+        setTracks(data.tracks || []);
+        setError(data.error || "");
+
       } catch (err) {
-        console.error("❌ Error sending frame to backend:", err);
+        console.error(err);
         setError("Network or server error.");
-        setEmotion("-");
+        setEmotion("unknown");
         setTracks([]);
       } finally {
         setLoading(false);
@@ -89,18 +79,13 @@ function App() {
     }, "image/jpeg");
   };
 
-  // Handle image upload
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) setUploadedImage(URL.createObjectURL(file));
   };
 
-  // Submit uploaded image for prediction
   const submitUploadedImage = async () => {
-    if (!uploadedImage) {
-      alert("Please upload an image first!");
-      return;
-    }
+    if (!uploadedImage) return;
 
     setLoading(true);
     setError("");
@@ -116,27 +101,21 @@ function App() {
     formData.append("file", file);
 
     try {
-      console.log("➡ Sending uploaded image to backend...");
       const response = await fetch("http://127.0.0.1:5000/predict", {
         method: "POST",
         body: formData,
       });
 
       const data = await response.json();
-      console.log("✅ Backend response (upload):", data);
 
-      if (response.ok) {
-        setEmotion(data.emotion || "Unknown");
-        setTracks(data.tracks || []);
-      } else {
-        setError(data.error || "Error processing image.");
-        setEmotion("-");
-        setTracks([]);
-      }
+      setEmotion(data.emotion || "unknown");
+      setTracks(data.tracks || []);
+      setError(data.error || "");
+
     } catch (err) {
-      console.error("❌ Error sending uploaded image:", err);
+      console.error(err);
       setError("Network or server error.");
-      setEmotion("-");
+      setEmotion("unknown");
       setTracks([]);
     } finally {
       setLoading(false);
@@ -150,50 +129,70 @@ function App() {
       </header>
 
       <main className="main-container">
-        {/* LEFT SIDE */}
         <div className="left-panel">
-          {/* Webcam Section */}
           <section className="camera-section">
             <h2>Live Camera Preview</h2>
-            <video ref={videoRef} autoPlay playsInline muted width="400" height="300" />
+            <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              muted
+              width="400"
+              height="300"
+            />
             <div className="button-group">
-              <button onClick={startCamera} disabled={loading}>Start Camera</button>
-              <button onClick={captureEmotion} disabled={loading}>Capture Emotion</button>
-              <button onClick={stopCamera} disabled={loading}>Stop Camera</button>
+              <button onClick={startCamera} disabled={loading}>
+                Start Camera
+              </button>
+              <button onClick={captureEmotion} disabled={loading}>
+                Capture Emotion
+              </button>
+              <button onClick={stopCamera} disabled={loading}>
+                Stop Camera
+              </button>
             </div>
             <canvas ref={canvasRef} style={{ display: "none" }} />
           </section>
 
-          {/* Upload Section */}
           <section className="upload-section">
             <h2>Upload Image</h2>
-            <input id="uploadInput" type="file" accept="image/*" onChange={handleImageUpload} disabled={loading} />
+            <input
+              id="uploadInput"
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              disabled={loading}
+            />
             {uploadedImage && (
-              <div className="upload-preview">
-                <img src={uploadedImage} alt="Uploaded Preview" />
-              </div>
+              <img src={uploadedImage} alt="Uploaded Preview" />
             )}
-            <button onClick={submitUploadedImage} disabled={loading}>Submit Uploaded Image</button>
+            <button onClick={submitUploadedImage} disabled={loading}>
+              Submit Uploaded Image
+            </button>
           </section>
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="right-panel">
-          {/* Results Section */}
           <section className="result-section">
             <h2>Detected Emotion</h2>
-            <p className="emotion-result">{emotion}</p>
+            <p className={`emotion-result ${emotion === "unknown" ? "unknown" : ""}`}>
+              {emotion}
+            </p>
+
             <h2>Now Playing</h2>
             {tracks.length > 0 ? (
-              <div className="track-list">
+              <div className="tracks-container">
                 {tracks.map((track, index) => (
                   <div key={index} className="track-card">
-                    
                     <div className="track-info">
-                      <a href={track.external_url} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={track.external_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {track.name}
                       </a>
-                      <p>{track.artist}</p>
+                      <span>{track.artist}</span>
                     </div>
                   </div>
                 ))}
@@ -201,8 +200,9 @@ function App() {
             ) : (
               <p>No tracks available</p>
             )}
-            {loading && <p>⏳ Processing...</p>}
-            {error && <p style={{ color: "red" }}>❌ {error}</p>}
+
+            {loading && <p className="loading">⏳ Processing...</p>}
+            {error && <p className="error">❌ {error}</p>}
           </section>
         </div>
       </main>
