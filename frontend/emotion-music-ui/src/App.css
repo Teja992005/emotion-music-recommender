@@ -26,7 +26,100 @@ h1 {
   text-shadow: 0px 0px 15px rgba(0, 255, 200, 0.6);
 }
 
-/* Layout */
+/* ==========================
+   🔐 AUTH SCREENS (Login & Signup)
+========================== */
+
+.auth-container {
+  display: flex;
+  flex-direction: column;   /* stack elements vertically */
+  align-items: center;      /* center everything horizontally */
+  justify-content: center;  /* optional: center vertically if needed */
+  max-width: 400px;
+  margin: 80px auto;
+  background: rgba(25, 25, 40, 0.95);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0px 6px 20px rgba(0, 255, 200, 0.25);
+  border: 1px solid rgba(0, 255, 200, 0.15);
+  backdrop-filter: blur(14px);
+  text-align: center;
+}
+
+
+.auth-container h2 {
+  font-size: 28px;
+  background: linear-gradient(90deg, #00ffc6, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 0px 12px rgba(0, 255, 200, 0.7);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* Shrink inputs so they don’t fill full width */
+.auth-container input {
+  width: 80%;       /* smaller width so they appear centered */
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 200, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e6eb;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+.auth-container input:focus {
+  border-color: #00ffc6;
+  box-shadow: 0px 0px 10px rgba(0, 255, 200, 0.5);
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00c6ff, #ff6ec7);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  box-shadow: 0px 4px 12px rgba(255, 100, 200, 0.35);
+}
+.auth-btn:hover {
+  background: linear-gradient(135deg, #ff6ec7, #00c6ff);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0px 6px 20px rgba(0, 255, 200, 0.45);
+}
+
+.auth-link {
+  margin-top: 15px;
+  display: block;
+  font-size: 14px;
+  color: #00ffc6;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.auth-link:hover {
+  color: #ff6ec7;
+  text-decoration: underline;
+}
+
+.auth-error {
+  color: #ff4d6d;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 8px;
+  text-shadow: 0px 0px 6px rgba(255, 77, 109, 0.6);
+}
+
+/* ==========================
+   🎭 EMOTION APP STYLES
+========================== */
+
 .main-container {
   display: flex;
   justify-content: space-between;
@@ -35,7 +128,6 @@ h1 {
   padding: 20px;
 }
 
-/* Left panel */
 .left-panel {
   flex: 1;
   background: rgba(25, 25, 40, 0.95);
@@ -45,7 +137,6 @@ h1 {
   backdrop-filter: blur(14px);
   border: 1px solid rgba(0, 255, 200, 0.15);
 }
-
 .left-panel video,
 .left-panel img,
 canvas {
@@ -87,7 +178,6 @@ button:disabled {
   box-shadow: none;
 }
 
-/* Right panel */
 .right-panel {
   flex: 1;
   background: rgba(25, 25, 40, 0.95);
@@ -97,6 +187,34 @@ button:disabled {
   text-align: left;
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 100, 200, 0.15);
+}
+/* 🔴 Logout Button (Futuristic Glow, Floating) */
+.logout-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff6ec7, #00c6ff);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0px 4px 12px rgba(0, 255, 200, 0.35);
+  z-index: 1000; /* Make sure it floats above everything */
+}
+.logout-btn:hover {
+  background: linear-gradient(135deg, #00c6ff, #ff6ec7);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0px 6px 18px rgba(0, 255, 200, 0.45);
+}
+.logout-btn:disabled {
+  background: rgba(80, 80, 80, 0.6);
+  color: #bbb;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* 🌟 Emotion Result */
@@ -108,8 +226,6 @@ button:disabled {
   -webkit-text-fill-color: transparent;
   text-shadow: 0px 0px 12px rgba(0, 255, 200, 0.9);
 }
-
-/* ❌ Unknown Emotion */
 .emotion-result.unknown {
   color: #888;
   font-style: italic;
@@ -138,7 +254,6 @@ button:disabled {
   box-shadow: 0px 6px 20px rgba(0, 255, 200, 0.45);
   border-color: rgba(0, 255, 200, 0.25);
 }
-
 .track-info {
   display: flex;
   flex-direction: column;
@@ -192,4 +307,110 @@ p.loading {
     flex-direction: column;
     gap: 18px;
   }
+
+  .auth-container {
+    margin: 50px 20px;
+    padding: 25px;
+  }
+}
+/* 🔹 Reset Password Modal */
+/* 🔹 Reset Password Modal with blurred background */
+.reset-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px); /* blur the background */
+  background: rgba(10, 10, 30, 0.65); /* semi-transparent overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.reset-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reset-content {
+  background: rgba(25, 25, 40, 0.95);
+  padding: 25px 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 255, 200, 0.15);
+  backdrop-filter: blur(14px);
+  width: 320px;
+  text-align: center;
+  box-shadow: 0px 6px 20px rgba(0, 255, 200, 0.25);
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.reset-modal.show .reset-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Reset Input */
+.reset-content input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 200, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e6eb;
+  font-size: 15px;
+  outline: none;
+}
+.reset-content input:focus {
+  border-color: #00ffc6;
+  box-shadow: 0px 0px 10px rgba(0, 255, 200, 0.5);
+}
+
+/* Buttons */
+.reset-content button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00c6ff, #ff6ec7);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.25s ease;
+  box-shadow: 0px 4px 12px rgba(255, 100, 200, 0.35);
+}
+.reset-content button:hover {
+  background: linear-gradient(135deg, #ff6ec7, #00c6ff);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0px 6px 18px rgba(0, 255, 200, 0.45);
+}
+
+/* Success / Error Message */
+.reset-message {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.reset-message.success {
+  color: #00ffb0;
+}
+.reset-message.error {
+  color: #ff4d6d;
+}
+
+/* Close Button */
+.close-btn {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4e6eb;
+}
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
