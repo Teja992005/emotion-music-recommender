@@ -58,21 +58,32 @@ GENRE_MAP = {
 # ===============================
 def preprocess_image(file):
     try:
+        # Load as grayscale
         img = np.array(Image.open(file).convert("L"))
     except Exception as e:
         raise ValueError(f"Failed to open image: {str(e)}")
 
+    # Detect face
     faces = face_cascade.detectMultiScale(img, scaleFactor=1.1, minNeighbors=5)
 
     if len(faces) > 0:
         x, y, w, h = faces[0]
         face_img = img[y:y+h, x:x+w]
     else:
-        face_img = cv2.resize(img, (48, 48))
+        face_img = img
 
-    face_img = cv2.resize(face_img, (48, 48))
+    # Resize to model's expected input
+    face_img = cv2.resize(face_img, (96, 96))
+
+    # Normalize
     face_img = face_img / 255.0
-    face_img = np.expand_dims(face_img, axis=(0, -1))
+
+    # Expand dims
+    face_img = np.expand_dims(face_img, axis=(0, -1))  # shape: (1, 96, 96, 1)
+
+    # Optional: convert to RGB if your model was trained that way
+    # face_img = preprocess_grayscale_to_rgb(face_img)  # shape: (1, 96, 96, 3)
+
     return face_img
 
 # ===============================
