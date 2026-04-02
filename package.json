@@ -1,0 +1,14 @@
+{
+  "name": "development-of-an-ai-based-emotion-aware-music-recommender-system_september_2025",
+  "version": "1.0.0",
+  "description": "EmoTune — Emotion-Based Music Player 🎵",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
